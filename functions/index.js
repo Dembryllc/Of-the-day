@@ -835,3 +835,14 @@ exports.simplifySlide = httpsV1.onRequest(async (req, res) => {
     return res.status(503).json({ error: "Simplification unavailable right now." });
   }
 });
+
+// ── Mailgun → ActiveCampaign suppression sync ────────────────────────────────
+// Keeps the CRM honest. OfTheDay and Easy Annotate newsletters are carried by
+// Mailgun; ActiveCampaign still owns who is subscribed. Without this, somebody who
+// unsubscribes from a Mailgun send keeps getting ActiveCampaign mail until a human
+// remembers to reconcile the two. Handler and its reasoning, including why it fails
+// closed without a signing key: functions/mailgunWebhook.js
+const { createMailgunWebhook } = require("./mailgunWebhook");
+exports.mailgunWebhook = onRequest(
+  createMailgunWebhook({ activeCampaignRequest, admin })
+);
