@@ -11,6 +11,7 @@ import AuthScreen from './AuthScreen';
 import DisplayMode from './DisplayMode';
 import LessonSlideCreator from './LessonSlideCreator';
 import LessonSlideDisplay from './LessonSlideDisplay';
+import TripwireBankScreen from './TripwireBankScreen';
 import { CAT_META, MORNING_MEETING_CATS } from './lib/catMeta';
 import {
   PROJECTOR_THEMES, THEME_BACKGROUND_PRESETS, PROJECTOR_BACKGROUNDS, DEFAULT_PROJECTOR_STYLE,
@@ -154,15 +155,75 @@ const POOL = [
   {id:121,cat:"Morning Message",title:"Good Morning, Learners",meta:"2 min · Calm",time:120,prompt:"Good morning, learners. Today we will build our classroom community by listening carefully and helping each other begin well.",starter:"One way I can help our class today is...",directions:"Display the message as students enter. Read it together and ask students to name one action that will help the class start strong.",source:"Responsive Classroom Meeting",sourceUrl:"https://www.responsiveclassroom.org/morning-meeting-components/"},
   {id:122,cat:"Morning Message",title:"Responsibility Word Builder",meta:"3 min · Medium",time:180,prompt:"Today’s responsibility word is effort. What does effort look like, sound like, and feel like in our classroom?",starter:"Today, effort looks like...",directions:"Write the word where everyone can see it. Collect concrete examples and connect them to the day’s first lesson.",source:"Responsive Classroom Activity Ideas",sourceUrl:"https://www.responsiveclassroom.org/category/morning-meeting/activity-ideas/"},
   {id:123,cat:"Morning Message",title:"Community Goal Message",meta:"2 min · Calm",time:120,prompt:"Today our goal is to make sure every classmate feels included. What is one small move that helps someone feel like they belong?",starter:"One small move is...",directions:"Read the message chorally. Students turn and talk, then choose one class goal to practice before lunch.",source:"Responsive Classroom Meeting",sourceUrl:"https://www.responsiveclassroom.org/morning-meeting-components/"},
-  {id:124,cat:"Morning Message",title:"Preview the Learning Day",meta:"3 min · Calm",time:180,prompt:"Today we will read, solve, create, and reflect. Which part of the day will need the most perseverance?",starter:"I may need perseverance when...",directions:"Use the message to preview the day. Invite students to identify one moment where a learning strategy will help.",source:"Responsive Classroom Meeting",sourceUrl:"https://www.responsiveclassroom.org/morning-meeting-components/"}
+  {id:124,cat:"Morning Message",title:"Preview the Learning Day",meta:"3 min · Calm",time:180,prompt:"Today we will read, solve, create, and reflect. Which part of the day will need the most perseverance?",starter:"I may need perseverance when...",directions:"Use the message to preview the day. Invite students to identify one moment where a learning strategy will help.",source:"Responsive Classroom Meeting",sourceUrl:"https://www.responsiveclassroom.org/morning-meeting-components/"},
+  {id:306,cat:"Group Activity",title:"Pass the Clap",meta:"3 min · Active",time:180,prompt:"Send a clap around the circle as fast as you can. Eye contact required — the clap goes where you look.",starter:"",directions:"Start slow, build speed. Add a reverse option. Great for focus and community rhythm."},
+  {id:307,cat:"Group Activity",title:"Human Knot",meta:"5 min · Active",time:300,prompt:"Stand in a circle, reach in and grab two hands across the circle. Without letting go, untangle yourselves.",starter:"Our strategy is...",directions:"Groups of 8–10 work best. Debrief what communication strategies helped."},
+  {id:308,cat:"Group Activity",title:"Zip Zap Zop",meta:"4 min · Active",time:240,prompt:"Send a Zip, then a Zap, then a Zop around the circle — always in that order — using eye contact and a pointing gesture.",starter:"",directions:"Eliminate hesitation, not people. Use as a focus reset. Add speed rounds once the class knows the pattern."},
+  {id:309,cat:"Group Activity",title:"Two-Part Pattern Builder",meta:"5 min · Medium",time:300,prompt:"Build a class sentence together — one word per person around the circle. Keep it going until you've made something surprising.",starter:"Our sentence starts with...",directions:"No skipping. Encourage students to accept unexpected contributions with a nod. Debrief what the class built."},
+  {id:310,cat:"Group Activity",title:"Soundscape",meta:"4 min · Calm",time:240,prompt:"Create a class soundscape: each person adds one repeating sound (tapping, humming, snapping) until the room builds a full texture. Then, one by one, fade out.",starter:"My sound is...",directions:"Conductor points to students to fade in and out. No words, just sounds. Works great as a calm transition."},
+  {id:311,cat:"Morning Message",title:"Challenge of the Day",meta:"2 min · Calm",time:120,prompt:"Today's challenge: notice one moment when you help someone without being asked. Be ready to share it at closing circle.",starter:"One way I might help is...",directions:"Post the challenge where students see it entering. Revisit at the end of the day."},
+  {id:312,cat:"Morning Message",title:"Curiosity Invitation",meta:"3 min · Calm",time:180,prompt:"Write one question you have about today's learning. There are no wrong questions here — curiosity is the skill.",starter:"I'm wondering about...",directions:"Collect questions on a shared chart or whiteboard. Use them to open the first lesson."},
+  {id:313,cat:"Morning Message",title:"Mistake-Friendly Message",meta:"2 min · Calm",time:120,prompt:"Good morning. Today we will try hard things. Some of us will get stuck. That's not failure — that's learning. Let's get stuck together.",starter:"Something I'm willing to try today is...",directions:"Read chorally. Invite students to name one hard thing they're willing to try today."},
+  {id:314,cat:"Morning Message",title:"Class Shout-Out Board",meta:"3 min · Calm",time:180,prompt:"Good morning! Today's message is from your classmates: shout-outs from yesterday's closing circle. Read them and feel the appreciation.",starter:"The shout-out that stands out to me is...",directions:"Pre-populate with 3–4 shout-outs from the previous day. Students read silently, then share what resonated."},
+  {id:315,cat:"Morning Message",title:"Today I Will Try",meta:"2 min · Calm",time:120,prompt:"Today I will try to be more ___. Fill in the blank — just one word. Share it with one person near you.",starter:"Today I will try to be more...",directions:"Keep it low-stakes. Students share with a partner, not the whole class. Use the list to set a class intention."},
+  {id:320,cat:"Group Activity",title:"Rhythm Pass",meta:"3 min · Active",time:180,prompt:"Send a simple two-part rhythm (like clap-clap-snap) around the circle. Once everyone has it, add a twist and send it again.",starter:"",directions:"Model the rhythm first and have the class try it together before sending it person to person. Add a second, harder rhythm once the first one makes it all the way around cleanly."},
+  {id:321,cat:"Group Activity",title:"Human Bingo Mixer",meta:"5 min · Active",time:300,prompt:"Walk around the room and find a different classmate who matches each clue on your card — someone with a pet, someone who plays an instrument, someone born in the same season as you.",starter:"",directions:"Give each student a simple card with 4–6 clues, or call clues aloud one at a time. Set a clear stop signal since this activity gets loud fast."},
+  {id:322,cat:"Group Activity",title:"One Word Story",meta:"4 min · Medium",time:240,prompt:"Build a story together one word at a time, going around the circle. No planning ahead — just add the next word that makes sense.",starter:"The next word is...",directions:"Start the story yourself with one word. Keep the pace brisk so students don't overthink; celebrate silly turns instead of correcting them."},
+  {id:323,cat:"Group Activity",title:"Silent Line-Up",meta:"4 min · Active",time:240,prompt:"Without talking, arrange yourselves in a line by birthday month, height, or first-name alphabetical order.",starter:"",directions:"Name the category, then step back and let students problem-solve using only gestures. Debrief what strategies the class used once the line is set."},
+  {id:324,cat:"Group Activity",title:"Compliment Circle",meta:"3 min · Calm",time:180,prompt:"Turn to the person next to you and give one specific, genuine compliment about something you've noticed this week.",starter:"Something I've noticed about you is...",directions:"Model a specific compliment first — not just \"you're nice,\" but a real observation. Rotate so every student both gives and receives one."},
+  {id:325,cat:"Group Activity",title:"Category Sprint",meta:"3 min · Medium",time:180,prompt:"Pick a category — animals, snacks, video games — and go around the circle naming one item each before the timer runs out.",starter:"My answer is...",directions:"Set a generous timer (60–90 seconds) so the pressure stays fun, not stressful. Allow a pass if someone gets stuck; come back to them at the end."},
+  {id:326,cat:"Group Activity",title:"Mirror Match",meta:"3 min · Calm",time:180,prompt:"Face a partner and slowly move your arms, hands, or facial expressions. Your partner mirrors every move exactly.",starter:"",directions:"Pairs stand facing each other, one leads at a time. Keep movements slow and school-appropriate; switch leaders halfway through."},
+  {id:327,cat:"Group Activity",title:"Class Constellation",meta:"4 min · Medium",time:240,prompt:"Step forward if a statement is true for you — \"I have a sibling,\" \"I like pizza,\" \"I'm nervous about something today\" — and notice who's standing with you each time.",starter:"",directions:"Read 4–6 statements, mixing playful and reflective ones. Give a quiet moment after each round for students to notice the pattern before the next one."},
+  {id:328,cat:"Group Activity",title:"Statue Freeze",meta:"4 min · Active",time:240,prompt:"Move around the room however you like. When the signal sounds, freeze into a statue that matches the word called out — proud, curious, tired, excited.",starter:"",directions:"Use a clap, bell, or \"freeze!\" as the signal. Call a new word each round and let a few students explain their pose before moving again."},
+  {id:329,cat:"Group Activity",title:"Yes-And Circle Story",meta:"5 min · Medium",time:300,prompt:"Build a story together where every new sentence starts with \"Yes, and...\" — accept whatever the last person added and build on it.",starter:"Yes, and...",directions:"Model the first exchange yourself so students hear the pattern. Keep it moving quickly; the goal is playful acceptance, not a perfect plot."},
+  {id:330,cat:"Group Activity",title:"Group Countdown",meta:"4 min · Active",time:240,prompt:"As a class, count out loud from 1 to 20 — but only one person can say each number, with no signal for who goes next. If two people speak at once, start over.",starter:"",directions:"No hand-raising or pointing allowed; students have to read the room. This works best in near-silence — a great focus reset before a quiet task."},
+  {id:331,cat:"Group Activity",title:"Weather Report Mime",meta:"3 min · Active",time:180,prompt:"Act out how you're feeling today as if you were a weather forecaster describing the forecast — sunny, stormy, foggy, calm.",starter:"Today's forecast for me is...",directions:"Model one forecast yourself first. Keep it playful and low-pressure — students can pass or keep it brief."},
+  {id:332,cat:"Group Activity",title:"Echo Clap",meta:"3 min · Medium",time:180,prompt:"Watch the leader's clap pattern, then echo it back exactly before the pattern changes.",starter:"",directions:"Start with a simple two-beat pattern and build complexity gradually. Rotate the leader role to a student once the class has the rhythm."},
+  {id:333,cat:"Group Activity",title:"Silent Signal Relay",meta:"3 min · Calm",time:180,prompt:"Hold hands or link elbows in a circle. Send a gentle squeeze around the circle as fast as you can without breaking the chain.",starter:"",directions:"Time the relay and try to beat the class's own record on a second round. A calm, focus-building alternative to louder circle games."},
+  {id:334,cat:"Group Activity",title:"Team Trivia Huddle",meta:"4 min · Medium",time:240,prompt:"In small huddles, work together to answer one quick question connected to something the class is learning right now.",starter:"Our answer is...",directions:"Keep groups to 3–4 students and the question genuinely quick — this is a warm-up, not a quiz. Share answers around the room before moving on."},
+  {id:335,cat:"Group Activity",title:"Object Toss Questions",meta:"4 min · Medium",time:240,prompt:"Toss a soft object to a classmate. Whoever catches it answers today's question, then tosses it to someone new.",starter:"My answer is...",directions:"Use a soft ball or beanbag. Keep one question active per round and set a rule that no one catches it twice until everyone has had a turn."},
+  {id:336,cat:"Group Activity",title:"Rainstorm",meta:"3 min · Calm",time:180,prompt:"Build a rainstorm sound together as a class — starting with light finger rubbing, building to snapping, clapping, and stomping, then fading back down.",starter:"",directions:"Model each stage and have the class copy you in sequence. Works well as a calming close to a louder activity or a gentle attention-getter."},
+  {id:337,cat:"Group Activity",title:"Line Up By...",meta:"3 min · Medium",time:180,prompt:"Arrange yourselves in a line based on a category the teacher names — how many siblings you have, how far you traveled to get here, favorite school subject.",starter:"",directions:"Give a category and a quiet minute for students to sort themselves out through conversation. Ask a few students where they landed and why."},
+  {id:338,cat:"Group Activity",title:"Group Pose Sculpture",meta:"4 min · Medium",time:240,prompt:"As a class, build a single frozen \"sculpture\" with your bodies that represents a word — teamwork, growth, celebration.",starter:"I chose this pose because...",directions:"Name the word, then let students add themselves to the sculpture one at a time until everyone is part of it. Take a photo if you want to revisit it later."},
+  {id:339,cat:"Group Activity",title:"Copy Cat Chain",meta:"4 min · Active",time:240,prompt:"The first person makes a simple gesture. Each person after repeats every gesture that came before, then adds one of their own.",starter:"",directions:"Keep the group small (6–8) so the chain stays manageable, or run it in a full circle for a bigger memory challenge. Laughter is expected — that's the point."},
+  {id:340,cat:"Group Activity",title:"Community Web",meta:"4 min · Calm",time:240,prompt:"Holding the end of a ball of string, name something you appreciate about the class, then toss the ball to someone else while keeping hold of your piece.",starter:"Something I appreciate is...",directions:"By the end, the class will have built a visible web connecting everyone. Point out the web before carefully reeling it back in for next time."},
+  {id:341,cat:"Morning Message",title:"Kindness Spotlight",meta:"2 min · Calm",time:120,prompt:"Good morning. Yesterday I noticed someone in this room show real kindness. Today, let's each look for one moment like that to share at the end of the day.",starter:"A kind moment I noticed was...",directions:"Fill in a real, specific example from the previous day if you have one. Revisit the challenge briefly at dismissal."},
+  {id:342,cat:"Morning Message",title:"Weekend Wrap Message",meta:"3 min · Calm",time:180,prompt:"Good morning! However your weekend went, you're here and ready to start something new this week. What's one thing you're looking forward to these next five days?",starter:"This week I'm looking forward to...",directions:"Keep this open enough that a rough weekend doesn't feel excluded — the focus is the week ahead, not the weekend itself."},
+  {id:343,cat:"Morning Message",title:"New Unit Preview",meta:"3 min · Calm",time:180,prompt:"Starting today, we're diving into something new. Take a guess: based on the materials around the room, what do you think we'll be learning about?",starter:"I think we might be learning about...",directions:"Set out a few visual clues (a book, an image, a word) ahead of time. Confirm the topic after a few guesses and name one thing you're excited to teach."},
+  {id:344,cat:"Morning Message",title:"Gratitude Message",meta:"2 min · Calm",time:120,prompt:"Good morning. Before we start, take a quiet moment to think of one person or thing you're grateful for today — big or small.",starter:"I'm grateful for...",directions:"Give 20–30 seconds of silence before inviting a few volunteers to share. Keep this low-pressure — private gratitude counts too."},
+  {id:345,cat:"Morning Message",title:"Effort Over Outcome",meta:"3 min · Calm",time:180,prompt:"Today, notice your effort more than your results. Getting something wrong while trying hard is still a win. What's one thing you'll try hard at today?",starter:"Today I'll try hard at...",directions:"Use this before a task where mistakes are likely — a new skill, a tricky problem set. Praise the trying, not just the getting-it-right."},
+  {id:346,cat:"Morning Message",title:"Team Goal Reminder",meta:"2 min · Calm",time:120,prompt:"Remember our class goal this month: ___. Today is another chance to move closer to it. What's one small thing you can do?",starter:"One small thing I can do today is...",directions:"Fill in your current class-wide goal. Revisit this message throughout the week so the goal stays visible, not a one-time mention."},
+  {id:347,cat:"Morning Message",title:"Big Question Message",meta:"4 min · Medium",time:240,prompt:"Here's today's big question, no right answer required: what makes a place feel like it belongs to you?",starter:"A place feels like mine when...",directions:"Swap in any open-ended question tied to your class's current theme. Give quiet think time before opening it up to a few voices."},
+  {id:348,cat:"Morning Message",title:"Growth Mindset Reframe",meta:"2 min · Calm",time:120,prompt:"Good morning. If there's something you can't do yet, that word matters — yet. Today, notice one moment where \"I can't\" could become \"I can't yet.\"",starter:"Something I can't do yet is...",directions:"Read the message together and underline the word \"yet.\" Revisit at the end of the day to see if anyone noticed that moment."},
+  {id:349,cat:"Morning Message",title:"Community Agreement Reminder",meta:"2 min · Calm",time:120,prompt:"Good morning. Let's revisit one of our class agreements today: ___. What does that look like in action this morning?",starter:"That agreement looks like...",directions:"Fill in one agreement from your class's existing norms. Rotate through your full list of agreements across the week rather than repeating the same one."},
+  {id:350,cat:"Morning Message",title:"Seasonal Connection Message",meta:"3 min · Calm",time:180,prompt:"Good morning. The season outside is changing. What's one change you've noticed in the world around you lately, and how does it make you feel?",starter:"I've noticed...",directions:"Adjust the specifics to whatever's actually happening outside your window. A simple, grounding way to connect the classroom to the wider world."},
+  {id:351,cat:"Morning Message",title:"Random Act Challenge",meta:"2 min · Calm",time:120,prompt:"Today's challenge: do one small kind thing for someone without being asked and without telling them you did it. See how it feels to keep it quiet.",starter:"One small kind thing I could do is...",directions:"Don't require a share-out — the point is the private act, not the credit. You can revisit anonymously (\"who tried the challenge?\") at dismissal."},
+  {id:352,cat:"Morning Message",title:"Focus Word Message",meta:"2 min · Calm",time:120,prompt:"Today's focus word is patience. What does patience look like when things don't go your way?",starter:"Patience looks like...",directions:"Swap in any focus word that fits your class's current need. Post the word where students can see it and refer back to it during the day."},
+  {id:353,cat:"Morning Message",title:"Perspective-Taking Message",meta:"3 min · Calm",time:180,prompt:"Good morning. Today, try to notice one moment from someone else's point of view — a classmate, a family member, even a character in a book.",starter:"One moment I noticed from someone else's view was...",directions:"Model a quick example of your own perspective-taking first. Keep the share-out optional; this is a noticing practice, not a report."},
+  {id:354,cat:"Morning Message",title:"Encouragement For A Hard Task",meta:"2 min · Calm",time:120,prompt:"Good morning. Later today, we're doing something that might feel hard: ___. It's okay if it's tough — that usually means you're learning something real.",starter:"Something that might feel hard for me is...",directions:"Name the specific hard task coming up (a test, a new skill, a presentation). Revisit briefly right before that task starts."},
+  {id:355,cat:"Morning Message",title:"Celebrating Progress Message",meta:"2 min · Calm",time:120,prompt:"Good morning. Think back to the start of the year — or even last month. Name one thing that's easier for you now than it used to be.",starter:"Something that's easier for me now is...",directions:"Give a moment of quiet reflection before inviting shares. Works especially well after a benchmark, report card, or the end of a unit."},
+  {id:356,cat:"Morning Message",title:"Class Value Spotlight",meta:"2 min · Calm",time:120,prompt:"One of our class values is respect. Today, notice one moment where you see or show respect, and be ready to name it later.",starter:"Respect looks like...",directions:"Swap in whichever class value fits your current focus. Post the word visibly and check back in at closing circle."},
+  {id:357,cat:"Morning Message",title:"Listening Challenge Message",meta:"2 min · Calm",time:120,prompt:"Today's challenge: really listen when someone talks to you — eyes on them, no interrupting, no planning your response while they're still speaking.",starter:"Really listening looks like...",directions:"Model the difference between half-listening and full listening with a quick before/after example. Reference it during a discussion later in the day."},
+  {id:358,cat:"Morning Message",title:"Problem-Solving Prompt Message",meta:"4 min · Medium",time:240,prompt:"Here's a real problem for us to think about together: ___. What's one idea, even a small one, that might help?",starter:"One idea is...",directions:"Use an actual small classroom or school issue — noise during transitions, lost supplies, recess conflicts. Collect ideas and revisit the best one later."},
+  {id:359,cat:"Morning Message",title:"Friendly Procedure Reminder",meta:"2 min · Calm",time:120,prompt:"Good morning! Quick reminder as we start today: ___. Let's make it smooth for everyone.",starter:"One way I can help this go smoothly is...",directions:"Fill in whatever routine needs reinforcing — lining up, turning in work, using materials. Keep the tone warm, not corrective."},
+  {id:360,cat:"Morning Message",title:"Curiosity Countdown",meta:"2 min · Calm",time:120,prompt:"We have ___ days until ___. What's one thing you're curious or excited about as it gets closer?",starter:"I'm curious about...",directions:"Fill in your actual upcoming event — a field trip, a project due date, a holiday break. Update the countdown each day it's used."},
+  {id:361,cat:"Morning Message",title:"End-of-Week Reflection Message",meta:"3 min · Calm",time:180,prompt:"Good morning. As this week wraps up, think back over the last few days. What's one thing you're proud of, and one thing you'd like to work on next week?",starter:"This week, I'm proud of... and next week I want to work on...",directions:"Best used on the last day of the week. Give quiet think time before any sharing — this is meant to be reflective, not performative."}
 ];
 
 const DEFAULT_CATS = ["Greeting", "Sharing", "Group Activity", "Morning Message"];
+// Group Activity/Morning Message ids 306-315 (added 2026-06 in the seed file, never
+// registered here) and 320-361 (added 2026-09-21 to fill both categories to 30 items
+// each — see CLAUDE.md's "Activity Pool — Group Activity / Morning Message Expanded
+// to 30 Each" note) were previously missing from every band below, which silently
+// hid them from any grade-filtered view (activityMatchesGrade excludes an id once a
+// band's Set exists and doesn't contain it). All of it is written to be broadly
+// grade-appropriate, so it's added to every band; Human Knot (307) needs paired
+// physical contact and is held back from K–2 only.
 const GRADE_RITUAL_ACTIVITY_IDS = {
-  "K–2": new Set([1,4,19,21,32,33,101,201,202,204,206,207,208,30,31,111,113,121,123]),
-  "3–5": new Set([1,2,3,4,19,20,21,33,101,102,103,104,201,202,203,204,205,206,207,208,210,212,214,26,27,28,30,31,111,112,113,114,121,122,123,124]),
-  "6–8": new Set([1,2,3,19,20,102,103,104,203,205,207,208,209,210,211,212,213,214,26,27,28,30,111,112,114,122,123,124]),
-  "9–12": new Set([2,3,19,103,104,203,205,209,210,211,212,213,214,26,27,28,112,114,122,123,124])
+  "K–2": new Set([1,4,19,21,32,33,101,201,202,204,206,207,208,30,31,111,113,121,123,306,308,309,310,311,312,313,314,315,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361]),
+  "3–5": new Set([1,2,3,4,19,20,21,33,101,102,103,104,201,202,203,204,205,206,207,208,210,212,214,26,27,28,30,31,111,112,113,114,121,122,123,124,306,307,308,309,310,311,312,313,314,315,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361]),
+  "6–8": new Set([1,2,3,19,20,102,103,104,203,205,207,208,209,210,211,212,213,214,26,27,28,30,111,112,114,122,123,124,306,307,308,309,310,311,312,313,314,315,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361]),
+  "9–12": new Set([2,3,19,103,104,203,205,209,210,211,212,213,214,26,27,28,112,114,122,123,124,306,307,308,309,310,311,312,313,314,315,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361])
 };
 const TIME_LIMITS = { "5 min": 300, "10 min": 600, "15 min": 900, "20+ min": Infinity };
 const VOCAB_SOURCE = {
@@ -455,7 +516,7 @@ function getEnergy(activity) {
 
 // Views reachable only from Today's shortcut row or the Library tab row — never
 // from the sidebar. They need an explicit way back; see leafOrigin in MainApp.
-const LEAF_VIEWS = ["Word of the Day", "Do Now", "On This Day", "My Activities", "Favorites", "This Week"];
+const LEAF_VIEWS = ["Word of the Day", "Do Now", "On This Day", "My Activities", "Favorites", "This Week", "10-Day Bank"];
 const INDIVIDUAL_GRADES = ["K","1","2","3","4","5","6","7","8","9","10","11","12"];
 function gradeToBand(g) {
   if (!g) return "3–5";
@@ -2512,6 +2573,29 @@ function MainApp({ account, onSignOut }) {
   const [builderDraft, setBuilderDraft] = useState({ name: "My Classroom Routine", items: [] });
   const [replacementTarget, setReplacementTarget] = useState(null);
   const { toasts, show: showToast } = useToast();
+  // Fires right after the $7 tripwire checkout succeeds — the one-click
+  // upsell moment. Stays up until dismissed or acted on (no auto-timeout,
+  // unlike showProBanner) because it carries a real decision, not just a
+  // congratulations message.
+  const [showTripwireBanner, setShowTripwireBanner] = useState(() => new URLSearchParams(window.location.search).get('tripwire') === 'purchased');
+  const [tripwireUpsellBusy, setTripwireUpsellBusy] = useState(false);
+  useEffect(() => {
+    if (!showTripwireBanner) return;
+    window.history.replaceState({}, '', window.location.pathname);
+  }, [showTripwireBanner]);
+  const tripwireUpsell = useCallback(async () => {
+    const monthlyPriceId = import.meta.env.VITE_STRIPE_MONTHLY_PRICE_ID;
+    if (!monthlyPriceId || !account?.uid) { setShowTripwireBanner(false); setActiveNav("10-Day Bank"); return; }
+    setTripwireUpsellBusy(true);
+    try {
+      const fn = httpsCallable(functions, 'createCheckoutSession');
+      const { data } = await fn({ priceId: monthlyPriceId, userId: account.uid });
+      window.location.href = data.url;
+    } catch {
+      setTripwireUpsellBusy(false);
+      showToast("Something went wrong — try again from Upgrade");
+    }
+  }, [account, showToast]);
   useEffect(() => {
     const msg = STREAK_MILESTONES[streakCount];
     if (!msg) return;
@@ -3220,6 +3304,23 @@ function MainApp({ account, onSignOut }) {
           <button className="pro-success-banner-close" type="button" onClick={() => setShowProBanner(false)} aria-label="Dismiss">✕</button>
         </div>
       )}
+      {showTripwireBanner && (
+        <div className="pro-success-banner" role="status">
+          <span>
+            You're in! 10 days of Morning Meeting are waiting.{' '}
+            There are 170+ more days in the school year —{' '}
+            <button
+              type="button"
+              onClick={tripwireUpsell}
+              disabled={tripwireUpsellBusy}
+              style={{ background: "none", border: "none", padding: 0, textDecoration: "underline", cursor: "pointer", color: "inherit", font: "inherit" }}
+            >
+              {tripwireUpsellBusy ? "redirecting…" : "unlock everything for $9/mo"}
+            </button>
+          </span>
+          <button className="pro-success-banner-close" type="button" onClick={() => setShowTripwireBanner(false)} aria-label="Dismiss">✕</button>
+        </div>
+      )}
       {showTrialBanner && (
         <div className={`trial-banner${trialDaysLeft <= 3 ? ' trial-banner--urgent' : trialDaysLeft <= 7 ? ' trial-banner--warning' : ''}`} role="status">
           <span>
@@ -3453,6 +3554,15 @@ function MainApp({ account, onSignOut }) {
             <div className="topbar-right grade-control-wrap"><GradePicker value={currentGrade} onChange={handleGradeChange}/></div>
           </div>
         )}
+        {activeNav === "10-Day Bank" && (
+          <div className="topbar">
+            <div className="topbar-left">
+              {backToOrigin()}
+              <div className="topbar-title">10-Day Morning Meeting Bank</div>
+              <div className="topbar-date">{account?.tripwireBankPurchasedAt ? "Unlocked" : "$7, one time"}</div>
+            </div>
+          </div>
+        )}
         {activeNav === "My Activities" && (
           <div className="topbar">
             <div className="topbar-left">
@@ -3562,6 +3672,7 @@ function MainApp({ account, onSignOut }) {
                         <button type="button" className="library-pill-btn" onClick={() => setActiveNav("My Activities")}>🗂️ My Activities</button>
                         <button type="button" className="library-pill-btn" onClick={() => setActiveNav("Favorites")}>♥ Favorites</button>
                         <button type="button" className="library-pill-btn" onClick={() => setActiveNav("This Week")}>📅 This Week</button>
+                        <button type="button" className="library-pill-btn" onClick={() => setActiveNav("10-Day Bank")}>🎁 10-Day Bank</button>
                       </div>
                     </div>
                   </div>
@@ -3614,6 +3725,16 @@ function MainApp({ account, onSignOut }) {
               onAdd={addToToday}
               onBuild={startBuilderWithActivity}
               onDisplay={displaySingle}
+            />
+          )}
+
+          {/* 10-DAY MORNING MEETING BANK (tripwire) */}
+          {activeNav === "10-Day Bank" && (
+            <TripwireBankScreen
+              activities={libraryActivities}
+              account={account}
+              onProjectDeck={items => projectToWindow(items, 0)}
+              onAddDeckToday={items => { setRoutine(r => [...r, ...items]); setActiveNav("Today"); showToast("Day added to Today"); }}
             />
           )}
 
@@ -3981,6 +4102,7 @@ function App() {
           plan: userDoc?.plan || "trial",
           trialStartedAt: tsToMs(userDoc?.trialStartedAt),
           tier: userDoc?.tier || null,
+          tripwireBankPurchasedAt: tsToMs(userDoc?.tripwireBankPurchasedAt),
           behavioralExpectations: userDoc?.behavioralExpectations || [],
         };
         await migrateFromLocalStorage(user.uid);
