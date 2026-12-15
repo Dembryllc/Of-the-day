@@ -44,6 +44,12 @@ jobs:
             exit 1
           fi
           echo "All required secrets are present."
+          # Deliberately NOT gated here: MAILGUN_WEBHOOK_SIGNING_KEY,
+          # STRIPE_TRIPWIRE_PRICE_ID, VITE_STRIPE_TRIPWIRE_PRICE_ID. Each one only
+          # affects its own feature -- the webhook refuses every request without its
+          # key, and the tripwire tells the buyer checkout is not configured -- so
+          # gating them would block hosting and every other function over a feature
+          # that is simply off. Add them above if either becomes load-bearing.
         env:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
@@ -65,6 +71,7 @@ jobs:
       - name: Build frontend
         run: npm run build
         env:
+          VITE_STRIPE_TRIPWIRE_PRICE_ID: ${{ secrets.VITE_STRIPE_TRIPWIRE_PRICE_ID }}
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
@@ -84,6 +91,8 @@ jobs:
             echo "STRIPE_ANNUAL_PRICE_ID=${STRIPE_ANNUAL_PRICE_ID}"
             echo "MAILGUN_API_KEY=${MAILGUN_API_KEY}"
             echo "MAILGUN_DOMAIN=${MAILGUN_DOMAIN}"
+            echo "MAILGUN_WEBHOOK_SIGNING_KEY=${MAILGUN_WEBHOOK_SIGNING_KEY}"
+            echo "STRIPE_TRIPWIRE_PRICE_ID=${STRIPE_TRIPWIRE_PRICE_ID}"
             echo "ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}"
             echo "AC_API_KEY=${AC_API_KEY}"
           } > functions/.env
@@ -94,6 +103,8 @@ jobs:
           STRIPE_ANNUAL_PRICE_ID: ${{ secrets.STRIPE_ANNUAL_PRICE_ID }}
           MAILGUN_API_KEY: ${{ secrets.MAILGUN_API_KEY }}
           MAILGUN_DOMAIN: ${{ vars.MAILGUN_DOMAIN }}
+          MAILGUN_WEBHOOK_SIGNING_KEY: ${{ secrets.MAILGUN_WEBHOOK_SIGNING_KEY }}
+          STRIPE_TRIPWIRE_PRICE_ID: ${{ secrets.STRIPE_TRIPWIRE_PRICE_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AC_API_KEY: ${{ secrets.AC_API_KEY }}
 
